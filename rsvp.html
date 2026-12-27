@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSVP — Aahvaanam</title>
+  <style>
+    .rsvp-shell,
+    .rsvp-shell *,
+    .rsvp-shell *::before,
+    .rsvp-shell *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f6efe4;
+      color: #2b1d18;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .rsvp-shell {
+      min-height: 100vh;
+      padding: 32px 16px 64px;
+    }
+
+    .rsvp-nav {
+      max-width: 680px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .rsvp-nav a {
+      color: #5c1a28;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fffaf2;
+      border: 1px solid #dfd0b5;
+    }
+
+    .rsvp-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1px solid #e2d3b7;
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 14px 36px rgba(43, 29, 24, 0.08);
+    }
+
+    .rsvp-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .rsvp-eyebrow {
+      margin: 0 0 6px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      color: #8b5e34;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .rsvp-header h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: #5c1a28;
+    }
+
+    .rsvp-header p {
+      margin: 0;
+      color: #655349;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .rsvp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .rsvp-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #3a2720;
+    }
+
+    .rsvp-field input,
+    .rsvp-field select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d2c1a3;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #2b1d18;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .rsvp-field input:focus,
+    .rsvp-field select:focus {
+      outline: 2px solid #5c1a28;
+      outline-offset: 1px;
+      border-color: #5c1a28;
+    }
+
+    .rsvp-events {
+      grid-column: 1 / -1;
+      margin: 6px 0 0;
+      padding: 16px 18px;
+      border: 1px solid #e2d3b7;
+      border-radius: 12px;
+      background: #faf5ec;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .rsvp-events legend {
+      padding: 0 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #3a2720;
+    }
+
+    .rsvp-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .rsvp-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .rsvp-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: #5c1a28;
+      margin: 0;
+    }
+
+    .rsvp-submit {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 12px;
+      background: #5c1a28;
+      color: #fffdf9;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .rsvp-submit:hover {
+      background: #46121d;
+    }
+
+    #rsvpStatus {
+      margin: 16px 0 0;
+      min-height: 1.4em;
+      text-align: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #5c1a28;
+    }
+
+    @media (max-width: 600px) {
+      .rsvp-card {
+        padding: 24px 18px;
+      }
+      .rsvp-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="rsvp-shell">
+    <nav class="rsvp-nav" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="haldi.html">Haldi</a>
+      <a href="sangeet.html">Sangeet</a>
+      <a href="wedding.html">Wedding</a>
+    </nav>
+
+    <main class="rsvp-card">
+      <header class="rsvp-header">
+        <p class="rsvp-eyebrow">Aahvaanam</p>
+        <h1>RSVP</h1>
+        <p>Kindly share your details so we can prepare for your arrival.</p>
+      </header>
+
+      <form id="rsvpForm" class="rsvp-grid">
+        <label class="rsvp-field">
+          Full Name
+          <input type="text" name="name" placeholder="Your name" required />
+        </label>
+
+        <label class="rsvp-field">
+          Phone Number
+          <input type="tel" name="phone" placeholder="+91 98765 43210" required />
+        </label>
+
+        <label class="rsvp-field">
+          Number of Guests
+          <input type="number" name="guests" min="1" value="1" required />
+        </label>
+
+        <label class="rsvp-field">
+          Meal Preference
+          <select name="meal">
+            <option value="Veg">Veg</option>
+            <option value="Non-Veg">Non-Veg</option>
+            <option value="Jain">Jain</option>
+          </select>
+        </label>
+
+        <fieldset class="rsvp-events">
+          <legend>Events Attending</legend>
+          <div class="rsvp-checks">
+            <label class="rsvp-check"><input type="checkbox" name="events" value="Haldi" /> Haldi</label>
+            <label class="rsvp-check"><input type="checkbox" name="events" value="Sangeet" /> Sangeet</label>
+            <label class="rsvp-check"><input type="checkbox" name="events" value="Wedding" /> Wedding</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="rsvp-submit">Confirm RSVP</button>
+      </form>
+
+      <p id="rsvpStatus" aria-live="polite"></p>
+    </main>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyuyl3keGd6WbxV0Tj5_nTdxU7e15ZPGMQKW_het-W_OilVUBLnnkN5und9ZlEBnQFX/exec";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const rsvpForm = document.getElementById("rsvpForm") || document.querySelector("form");
+      const statusBox = document.getElementById("rsvpStatus");
+
+      const setStatus = (msg) => {
+        if (statusBox) statusBox.textContent = msg;
+      };
+
+      if (!rsvpForm) return;
+
+      rsvpForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(rsvpForm);
+        const selectedEvents = Array.from(
+          rsvpForm.querySelectorAll('input[name="events"]:checked')
+        ).map((el) => el.value);
+
+        const payload = {
+          name: (fd.get("name") || "").toString().trim(),
+          phone: (fd.get("phone") || "").toString().trim(),
+          guests: (fd.get("guests") || "").toString().trim(),
+          meal: (fd.get("meal") || "").toString().trim(),
+          events: selectedEvents.join(", "),
+          submittedAt: new Date().toISOString()
+        };
+
+        setStatus("Submitting...");
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          setStatus("RSVP submitted! Thank you.");
+          rsvpForm.reset();
+        } catch (err) {
+          console.error("RSVP submit error:", err);
+          setStatus("Could not submit RSVP. Please try again.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
